@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+    def project=gradle.rootProject
+    project.neoForge.mods.remove(project.neoForge.mods.getByName('aether'))
+    project.dependencies.add('runtimeOnly',project.files(project.providers.gradleProperty('aetherJar').get()))
+    project.neoForge.runs.configureEach {jvmArguments.add('-Dportedmod.expectedJar='+project.file(project.providers.gradleProperty('aetherJar').get()).name)}
+}

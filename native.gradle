@@ -1,5 +1,5 @@
 plugins {id 'java-library';id 'net.neoforged.moddev' version '2.0.141'}
-group='com.aetherteam.aether';version='26.1.2-1.5.8-port.1'
+group='com.aetherteam.aether';version='26.1.2-1.5.8-port.2'
 base {archivesName='aether-port'}
 java {toolchain.languageVersion=JavaLanguageVersion.of(25);withSourcesJar()}
 repositories {mavenCentral();if(providers.gradleProperty('neoForgeMirror').isPresent())maven {url=uri(providers.gradleProperty('neoForgeMirror').get());content {includeGroup 'net.neoforged';includeGroup 'net.neoforged.fancymodloader'}}}
@@ -7,7 +7,7 @@ sourceSets.main.resources {srcDir 'src/generated/resources';exclude '**/.cache/*
 neoForge {version='26.1.2.126';mods {aether {sourceSet sourceSets.main}};runs {client {client()};server {server();programArgument '--nogui'}}}
 dependencies {implementation files(fileTree('.local/dependencies'){include '*.jar'});compileOnly files(fileTree('.local/optional'){include '*.jar'})}
 tasks.withType(JavaCompile).configureEach {options.encoding='UTF-8';options.compilerArgs.addAll(['-Xmaxerrs','10000','-Xmaxwarns','10000'])}
-var metadata=tasks.register('generateModMetadata',ProcessResources){def props=new Properties();file('gradle.properties').withInputStream{props.load(it)};props.minecraft_version='26.1.2';props.minecraft_version_range='[26.1.2]';props.mod_version='1.5.8-port26.1.2.1';props.neo_version='26.1.2.126';props.neo_version_range='[26.1.2.126,)';inputs.properties(props);expand props;from 'src/main/templates';into 'build/generated/sources/modMetadata'}
+var metadata=tasks.register('generateModMetadata',ProcessResources){def props=new Properties();file('gradle.properties').withInputStream{props.load(it)};props.minecraft_version='26.1.2';props.minecraft_version_range='[26.1.2]';props.mod_version='1.5.8-port26.1.2.2';props.neo_version='26.1.2.126';props.neo_version_range='[26.1.2.126,)';inputs.properties(props);expand props;from 'src/main/templates';into 'build/generated/sources/modMetadata'}
 sourceSets.main.resources.srcDir metadata
 processResources {duplicatesStrategy=DuplicatesStrategy.EXCLUDE}
 jar {from('LICENSE.txt');from('COPYING.GPL3.txt');from('LICENSE-ASSETS.txt');from('NOTICE.md');from('licenses'){into 'licenses'}}
@@ -21,7 +21,7 @@ if(providers.gradleProperty('portNativeChecks').isPresent()) {
     neoForge {
         mods {aether_checks {sourceSet checks}}
         runs {
-            configureEach {if(providers.gradleProperty('portFixtureRunId').isPresent())jvmArguments.add('-Dportedmod.fixtureRun='+providers.gradleProperty('portFixtureRunId').get())}
+            configureEach {if(providers.gradleProperty('portBenchmarks').isPresent())jvmArguments.add('-Dportedmod.benchmarks=true');if(providers.gradleProperty('portFixtureRunId').isPresent())jvmArguments.add('-Dportedmod.fixtureRun='+providers.gradleProperty('portFixtureRunId').get())}
             nativeCheckServer {server();gameDirectory=layout.projectDirectory.dir('.local/native-check-server');programArgument '--nogui';jvmArguments.addAll(['-Xms256M','-Xmx2G'])}
             nativeCheckClient {client();gameDirectory=layout.projectDirectory.dir('.local/native-check-client');jvmArguments.addAll(['-Xms256M','-Xmx2G'])}
         }

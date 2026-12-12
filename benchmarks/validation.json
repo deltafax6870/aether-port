@@ -1,0 +1,39 @@
+{
+  "minecraft": "26.1.2",
+  "neoforge": "26.1.2.126",
+  "java": 25,
+  "artifact": "aether-port-26.1.2-1.5.8-port.2.jar",
+  "artifact_sha256": "5352b792e2fc704b0f6f103fad87c54311cb80c55f363eba33ff743258fc4906",
+  "execution": "Isolated packaged dedicated server and virtual-display packaged client",
+  "checks": {
+    "server": {
+      "result": "passed",
+      "log": "optimized-packaged-server-01.log",
+      "inputs_stable": true,
+      "dependencies_stable": true,
+      "source_input_sha256": "bc79ed290c32dc7e2562b0a14193fea4f49fc395451db6419ff533acd61a4bb9",
+      "source_log_sha256": "6157b01598bfb8e457daedc1911c78b41616716552eb0645691a4ee15edbfc05"
+    },
+    "client": {
+      "result": "passed",
+      "log": "optimized-packaged-resume-client-01.log",
+      "inputs_stable": true,
+      "dependencies_stable": true,
+      "source_input_sha256": "f398a022ecdeaeb20c2bedee007b688e0d5020c5813afe6926e9933d803a7342",
+      "source_log_sha256": "f7442888efb5d0b5fc91fee0ffd8bafa3818a78c362dd1048e547066088637fb"
+    }
+  },
+  "results": {
+    "items": 296,
+    "entity_families": 38,
+    "recipes": 368,
+    "authored_nbt_templates_loaded": 34,
+    "original_dimension_terrain": "passed",
+    "entity_portal_roundtrip": "passed",
+    "accessory_equip_save_reset": "passed",
+    "accessory_menu_network_roundtrip": "passed",
+    "server_to_client_ring_sync": "passed"
+  },
+  "note": "Server and client input inventories differ because generated benchmark report data was added between runs; production artifact and required dependencies are identical and hash-verified.",
+  "limitations": "Isolated integration checks, not exhaustive production multiplayer or whole-pack performance results."
+}

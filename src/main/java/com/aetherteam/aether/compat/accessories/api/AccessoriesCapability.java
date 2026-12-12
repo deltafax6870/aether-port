@@ -36,12 +36,17 @@ public interface AccessoriesCapability {
         return slotType != null ? getContainers().get(slotType.name()) : null;
     }
 
+    /** Unique slot containers in their stable original query order. */
+    default Collection<AccessoriesContainer> uniqueContainers() {
+        return new LinkedHashSet<>(getContainers().values());
+    }
+
     default SlotEntryReference getFirstEquipped(Item item) {
         return getFirstEquipped(stack -> stack.is(item));
     }
 
     default SlotEntryReference getFirstEquipped(Predicate<ItemStack> predicate) {
-        Set<AccessoriesContainer> containers = new LinkedHashSet<>(getContainers().values());
+        Collection<AccessoriesContainer> containers = uniqueContainers();
         for (AccessoriesContainer container : containers) {
             for (int i = 0; i < container.getAccessories().getContainerSize(); i++) {
                 ItemStack stack = container.getAccessories().getItem(i);
@@ -64,7 +69,7 @@ public interface AccessoriesCapability {
 
     default List<SlotEntryReference> getEquipped(Predicate<ItemStack> predicate) {
         List<SlotEntryReference> list = new ArrayList<>();
-        Set<AccessoriesContainer> containers = new LinkedHashSet<>(getContainers().values());
+        Collection<AccessoriesContainer> containers = uniqueContainers();
         for (AccessoriesContainer container : containers) {
             for (int i = 0; i < container.getAccessories().getContainerSize(); i++) {
                 ItemStack stack = container.getAccessories().getItem(i);

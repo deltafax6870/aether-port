@@ -51,6 +51,7 @@ public final class NativeServerChecks {
             var decoded=com.aetherteam.aether.attachment.AetherAccessoryAttachment.CODEC.codec().parse(ops,encoded).getOrThrow();
             check(net.minecraft.world.item.ItemStack.matches(decoded.getItem(3),ring),"Accessory codec lost item");
             holder.reset(true);check(attachment.isEmpty(),"Reset retained accessories");
+            if(Boolean.getBoolean("portedmod.benchmarks"))AccessoryBenchmark.run(holder);
             System.out.println("NATIVE_AETHER_GAMEPLAY terrain_sections="+solid+" templates="+templates.size()+" instances="+instances+" recipes="+recipes+" accessories=passed portal_roundtrip=passed");
             System.out.println("NATIVE_AETHER_SERVER_PASSED items="+items+" entities="+entities+" dimension="+aether.dimension().identifier());
             java.nio.file.Files.writeString(java.nio.file.Path.of("native-server.passed"),"Native registry and original dimension startup passed.\n");

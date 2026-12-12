@@ -26,12 +26,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AetherAccessoryCapabilityHolder implements AccessoriesCapability {
     private final LivingEntity entity;
     private final Map<String, AccessoriesContainer> containers = new LinkedHashMap<>();
+    private final Map<String, AccessoriesContainer> containerView = Collections.unmodifiableMap(containers);
+    private final List<AccessoriesContainer> orderedContainers;
     private boolean isUpdating = false;
 
 
     public AetherAccessoryCapabilityHolder(LivingEntity entity) {
         this.entity = entity;
         initContainers();
+        orderedContainers = List.copyOf(new LinkedHashSet<>(containers.values()));
         loadFromAttachment();
     }
 
@@ -218,12 +221,17 @@ public class AetherAccessoryCapabilityHolder implements AccessoriesCapability {
 
     @Override
     public Map<String, AccessoriesContainer> getContainers() {
-        return this.containers;
+        return this.containerView;
+    }
+
+    @Override
+    public Collection<AccessoriesContainer> uniqueContainers() {
+        return orderedContainers;
     }
 
     @Override
     public Pair<SlotReference, EquipAction> canEquipAccessory(ItemStack stack, boolean checkEmpty) {
-        for (AccessoriesContainer container : this.containers.values()) {
+        for (AccessoriesContainer container : this.orderedContainers) {
             SlotType st = container.slotType();
             if (st != null && st.isValid(stack)) {
                 for (int i = 0; i < container.getSize(); i++) {
@@ -251,7 +259,7 @@ public class AetherAccessoryCapabilityHolder implements AccessoriesCapability {
             }
             this.isUpdating = true;
             try {
-                for (AccessoriesContainer container : this.containers.values()) {
+                for (AccessoriesContainer container : this.orderedContainers) {
                     for (int i = 0; i < container.getSize(); i++) {
                         container.getAccessories().setItem(i, ItemStack.EMPTY);
                     }

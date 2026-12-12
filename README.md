@@ -1,5 +1,7 @@
 # The Aether — unofficial NeoForge 26.1.2 port
 
+[**Optimization report, benchmark data, and plots**](optimization.md) · [Reproduction and contribution guide](CONTRIBUTING.md)
+
 This repository contains an unofficial downstream port and engine adaptation of
 **The Aether** (1.5.8) for Minecraft 26.1.2 and NeoForge 26.1.2.126.
 
@@ -31,6 +33,18 @@ unmodified official `aether-1.21.1-1.5.10-neoforge.jar` archive stored in
 with SHA-512 verification on first launch).
 
 ## Build
+
+Prepare the checksum-locked publisher dependencies first:
+
+```sh
+python3 tools/bootstrap.py
+./gradlew build
+```
+
+The bootstrap extracts only the required native Nitrogen/Cumulus libraries from
+a verified official publisher archive and downloads the pinned optional compile
+dependencies. It never installs or executes the parent game mod.
+
 
 ```powershell
 .\gradlew.bat clean build
