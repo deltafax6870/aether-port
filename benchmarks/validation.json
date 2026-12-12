@@ -8,11 +8,11 @@
   "checks": {
     "server": {
       "result": "passed",
-      "log": "optimized-packaged-server-01.log",
+      "log": "optimization-accessories-exact-map-01.log",
       "inputs_stable": true,
       "dependencies_stable": true,
-      "source_input_sha256": "bc79ed290c32dc7e2562b0a14193fea4f49fc395451db6419ff533acd61a4bb9",
-      "source_log_sha256": "6157b01598bfb8e457daedc1911c78b41616716552eb0645691a4ee15edbfc05"
+      "source_input_sha256": "8790f23864d8e755cd9e9b24daf163981131926c1143419120bd074eee7f6a11",
+      "source_log_sha256": "da7c699676acf19683ccd1e6bd445e8d00e61fbacb91993b37c7a282561a0a94"
     },
     "client": {
       "result": "passed",
@@ -34,6 +34,6 @@
     "accessory_menu_network_roundtrip": "passed",
     "server_to_client_ring_sync": "passed"
   },
-  "note": "Server and client input inventories differ because generated benchmark report data was added between runs; production artifact and required dependencies are identical and hash-verified.",
+  "note": "Production JAR and required dependencies are hash-verified in both runs. The newer server run also checks the revised benchmark fixture; fixture/report inputs differ from the earlier client run, while production artifact bytes are unchanged.",
   "limitations": "Isolated integration checks, not exhaustive production multiplayer or whole-pack performance results."
 }

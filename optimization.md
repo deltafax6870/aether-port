@@ -10,12 +10,12 @@ The numbers describe only the operation named in each row.
 
 | Measured operation | Unit | Original median | Optimized median | Samples per variant |
 |---|---|---:|---:|---:|
-| Empty query CPU | nanoseconds / query | 819.806 | 62.4228 | 16 |
-| Empty query allocation | bytes / query | 504 | 0 | 16 |
-| Early hit CPU | nanoseconds / query | 754.795 | 52.5561 | 16 |
-| Early hit allocation | bytes / query | 616 | 112 | 16 |
-| Late hit CPU | nanoseconds / query | 841.498 | 80.0873 | 16 |
-| Late hit allocation | bytes / query | 616 | 112 | 16 |
+| Empty query CPU | nanoseconds / query | 579.511 | 48.0184 | 16 |
+| Empty query allocation | bytes / query | 472 | 0 | 16 |
+| Early hit CPU | nanoseconds / query | 612.55 | 52.4044 | 16 |
+| Early hit allocation | bytes / query | 584 | 112 | 16 |
+| Late hit CPU | nanoseconds / query | 617.217 | 84.4515 | 16 |
+| Late hit allocation | bytes / query | 584 | 112 | 16 |
 
 ![Original versus optimized measurements](benchmarks/results/original-vs-optimized.svg)
 
@@ -59,6 +59,11 @@ Run `./gradlew -PportNativeChecks -PportBenchmarks runNativeCheckServer` after
 `python3 tools/bootstrap.py`. Only the separate fixture world is used. The real
 native holder and a fixture player are constructed after game registries load.
 The baseline query is retained in OriginalAccessoryQuery from commit `7c071be`.
+Its original LinkedHashMap alias layout is prepared outside timing and references
+the same live containers. The optimized read-only wrapper is not fed to the
+baseline: doing so would add wrapper-iteration overhead absent from the original.
+The [earlier wrapper-based samples](benchmarks/results/superseded-accessories-readonly-wrapper.csv)
+are preserved for transparency and excluded from the current plots.
 
 Each of the three workloads has eight warmup rounds and sixteen paired,
 alternating measured samples per variant, with 200,000 queries per sample. A

@@ -6,17 +6,17 @@
   "minecraft": "26.1.2",
   "neoforge": "26.1.2.126",
   "data_file": "accessories.csv",
-  "raw_data_sha256": "93c7a89a3f4db9fd22fa83dcf254b1d3dc18caeeca350bca3988e36d8aad0715",
+  "raw_data_sha256": "92518eebb9c8e665ae53793abcaa7132aec39d87afa8556acaac9e7eae2b35bc",
   "metrics": [
     {
       "metric": "Empty query CPU",
       "unit": "nanoseconds / query",
       "original_port": {
-        "median": 819.8056675,
+        "median": 579.5110225000001,
         "samples": 16
       },
       "optimized": {
-        "median": 62.4227975,
+        "median": 48.0184175,
         "samples": 16
       }
     },
@@ -24,7 +24,7 @@
       "metric": "Empty query allocation",
       "unit": "bytes / query",
       "original_port": {
-        "median": 504.0,
+        "median": 472.0,
         "samples": 16
       },
       "optimized": {
@@ -36,11 +36,11 @@
       "metric": "Early hit CPU",
       "unit": "nanoseconds / query",
       "original_port": {
-        "median": 754.79483,
+        "median": 612.55018,
         "samples": 16
       },
       "optimized": {
-        "median": 52.556105,
+        "median": 52.404407500000005,
         "samples": 16
       }
     },
@@ -48,7 +48,7 @@
       "metric": "Early hit allocation",
       "unit": "bytes / query",
       "original_port": {
-        "median": 616.0,
+        "median": 584.0,
         "samples": 16
       },
       "optimized": {
@@ -60,11 +60,11 @@
       "metric": "Late hit CPU",
       "unit": "nanoseconds / query",
       "original_port": {
-        "median": 841.4983675000001,
+        "median": 617.2174075,
         "samples": 16
       },
       "optimized": {
-        "median": 80.08726,
+        "median": 84.45154500000001,
         "samples": 16
       }
     },
@@ -72,7 +72,7 @@
       "metric": "Late hit allocation",
       "unit": "bytes / query",
       "original_port": {
-        "median": 616.0,
+        "median": 584.0,
         "samples": 16
       },
       "optimized": {
@@ -86,7 +86,13 @@
   "measured_source_sha256": {
     "src/main/java/com/aetherteam/aether/compat/accessories/api/AccessoriesCapability.java": "fc754bb4ee79553eae1d35b60e3cd806685f9fe1407d06ebba12dbd5e82ced30",
     "src/main/java/com/aetherteam/aether/compat/accessories/api/AetherAccessoryCapabilityHolder.java": "440c68f90eb5e218b5a583368e39d2d2ef9e7ebb39a7ebc1a073447b2c07a6ff",
-    "src/nativeChecks/java/portchecks/aether/OriginalAccessoryQuery.java": "82cd45da84a5a7da7af1017a7f70dc06885f2d4303509c1b38b22d7d0b8489ba",
-    "src/nativeChecks/java/portchecks/aether/AccessoryBenchmark.java": "216d81e4eb142dc16f967c18d384cec71430bb88f94faa17d944883f3545bb9b"
+    "src/nativeChecks/java/portchecks/aether/OriginalAccessoryQuery.java": "a44ad1221565dbdc481c4852490d9a7400b781d7fa29b9fa163bacbeefd350b1",
+    "src/nativeChecks/java/portchecks/aether/AccessoryBenchmark.java": "fbaa40d01e3b7b7ccc8c8b9b8810bc1bc2f58b58549909dde8bb185c37438c2f"
+  },
+  "baseline_input_boundary": "The retained original query receives a LinkedHashMap of the original alias layout prepared outside timing. It references the same live containers, avoiding the optimized read-only wrapper overhead in the baseline.",
+  "superseded_dataset": {
+    "file": "superseded-accessories-readonly-wrapper.csv",
+    "sha256": "93c7a89a3f4db9fd22fa83dcf254b1d3dc18caeeca350bca3988e36d8aad0715",
+    "reason": "Earlier comparison passed the new read-only alias view to the old query and included wrapper iteration overhead. Retained for transparency, excluded from current figures."
   }
 }
