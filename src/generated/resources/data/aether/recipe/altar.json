@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": "aether:holystone",
+    "Z": "#aether:gems/zanite"
+  },
+  "pattern": [
+    "HHH",
+    "HZH",
+    "HHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aether:altar"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "aether:sentry"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "aether:sentry"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "aether:sentry"
+      }
+    ]
+  }
+}
+

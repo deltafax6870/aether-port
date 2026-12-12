@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_fence_gate",
+  "key": {
+    "/": "#aether:skyroot_stick",
+    "M": "aether:skyroot_planks"
+  },
+  "pattern": [
+    "/M/",
+    "/M/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aether:skyroot_fence_gate"
+  }
+}

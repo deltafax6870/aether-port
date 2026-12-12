@@ -1,0 +1,20 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "aether:gravitite"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "aether:gravitite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "aether:gravitite"
+      }
+    ]
+  }
+}
+

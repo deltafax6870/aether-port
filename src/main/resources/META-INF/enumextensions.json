@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "AETHER_LOOT",
+      "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
+      "parameters": {
+        "class": "com/aetherteam/aether/AetherEnumExtensions",
+        "field": "AETHER_LOOT_RARITY_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "AETHER_ALTAR",
+      "constructor": "()V",
+      "parameters": [ ]
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "AETHER_FREEZER",
+      "constructor": "()V",
+      "parameters": [ ]
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "AETHER_INCUBATOR",
+      "constructor": "()V",
+      "parameters": [ ]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "AETHER_AETHER_SURFACE_MONSTER",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [ "aether:aether_surface_monster", 15, false, false, 128 ]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "AETHER_AETHER_DARKNESS_MONSTER",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [ "aether:aether_darkness_monster", 5, false, false, 128 ]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "AETHER_AETHER_SKY_MONSTER",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [ "aether:aether_sky_monster", 4, false, false, 128 ]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "AETHER_AETHER_AERWHALE",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [ "aether:aether_aerwhale", 1, true, false, 128 ]
+    }
+  ]
+}

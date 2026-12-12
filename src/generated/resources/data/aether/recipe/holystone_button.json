@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "aether:holystone"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aether:holystone_button"
+  }
+}

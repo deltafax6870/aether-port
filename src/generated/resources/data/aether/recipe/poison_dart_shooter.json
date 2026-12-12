@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "aether:golden_dart_shooter",
+    "aether:aechor_petal"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aether:poison_dart_shooter"
+  }
+}

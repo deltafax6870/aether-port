@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "chest_boat",
+  "ingredients": [
+    "#c:chests/wooden",
+    "aether:skyroot_boat"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aether:skyroot_chest_boat"
+  }
+}

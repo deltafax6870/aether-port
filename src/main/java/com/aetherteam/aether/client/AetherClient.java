@@ -1,0 +1,143 @@
+package com.aetherteam.aether.client;
+
+import com.aetherteam.aether.Aether;
+import com.aetherteam.aether.AetherConfig;
+import com.aetherteam.aether.client.event.listeners.*;
+import com.aetherteam.aether.client.event.listeners.abilities.AccessoryAbilityClientListener;
+import com.aetherteam.aether.client.event.listeners.capability.AetherPlayerClientListener;
+import com.aetherteam.aether.client.gui.screen.inventory.SunAltarScreen;
+import com.aetherteam.aether.client.gui.screen.menu.AetherReceivingLevelScreen;
+import com.aetherteam.aether.client.particle.AetherParticleTypes;
+import com.aetherteam.aether.client.renderer.AetherOverlays;
+import com.aetherteam.aether.client.renderer.AetherRenderStateModifiers;
+import com.aetherteam.aether.client.renderer.AetherRenderers;
+import com.aetherteam.aether.client.renderer.level.AetherRenderEffects;
+import com.aetherteam.aether.data.resources.registries.AetherDimensions;
+import com.aetherteam.aether.entity.AetherEntityTypes;
+import com.aetherteam.aether.event.hooks.AbilityHooks;
+import com.aetherteam.aether.inventory.menu.AetherMenuTypes;
+import com.aetherteam.aether.inventory.menu.LoreBookMenu;
+import com.aetherteam.aether.item.AetherItems;
+import com.aetherteam.aether.perk.CustomizationsOptions;
+import com.aetherteam.aether.recipe.book.AetherRecipeBookCategories;
+import com.aetherteam.nitrogen.event.listeners.TooltipListeners;
+import com.google.common.reflect.Reflection;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionTransitionScreenEvent;
+import net.neoforged.neoforge.client.event.RegisterEntitySpectatorShadersEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+public class AetherClient {
+    public static void clientInit(IEventBus bus) {
+        bus.addListener(AetherClient::clientSetup);
+        bus.addListener(AetherClient::registerSpectatorShaders);
+        bus.addListener(AetherClient::registerTeleportTransitionScreens);
+
+        AetherClient.eventSetup(bus);
+    }
+
+    public static void clientSetup(FMLClientSetupEvent event) {
+        Reflection.initialize(CustomizationsOptions.class);
+        AetherRenderers.registerAccessoryRenderers();
+        event.enqueueWork(() -> {
+            AetherAtlases.registerTreasureChestAtlases();
+            AetherAtlases.registerWoodTypeAtlases();
+            registerItemModelProperties();
+            registerTooltipOverrides();
+        });
+        registerLoreOverrides();
+    }
+
+    public static void registerItemModelProperties() {
+        // In 26.1+ item model properties are data-driven via item definition JSONs
+    }
+
+    public static void registerTooltipOverrides() {
+        TooltipListeners.PREDICATES.put(AetherItems.BLUE_GUMMY_SWET, (player, stack, components, context, component) -> {
+            if (AetherConfig.SERVER.healing_gummy_swets.get() && component.getContents() instanceof TranslatableContents contents && contents.getKey().endsWith(".1")) {
+                return Component.translatable(contents.getKey() + ".health");
+            } else {
+                return component;
+            }
+        });
+        TooltipListeners.PREDICATES.put(AetherItems.GOLDEN_GUMMY_SWET, (player, stack, components, context, component) -> {
+            if (AetherConfig.SERVER.healing_gummy_swets.get() && component.getContents() instanceof TranslatableContents contents && contents.getKey().endsWith(".1")) {
+                return Component.translatable(contents.getKey() + ".health");
+            } else {
+                return component;
+            }
+        });
+        TooltipListeners.PREDICATES.put(AetherItems.LIFE_SHARD, (player, stack, components, context, component) -> {
+            if (component.getContents() instanceof TranslatableContents contents && contents.getKey().endsWith(".1")) {
+                return Component.translatable(contents.getKey(), AetherConfig.SERVER.maximum_life_shards.get());
+            } else {
+                return component;
+            }
+        });
+    }
+
+    /**
+     * Applies a unique lore entry in the Book of Lore for the Hammer of Jeb Easter Egg item texture.
+     */
+    public static void registerLoreOverrides() {
+        LoreBookMenu.addLoreEntryOverride(registryAccess -> stack -> stack.is(AetherItems.HAMMER_OF_KINGBDOGZ.get()) && stack.getHoverName().getString().equalsIgnoreCase("hammer of jeb"), "lore.item.aether.hammer_of_jeb");
+        LoreBookMenu.addLoreEntryOverride(registryAccess -> stack -> ItemStack.isSameItemSameComponents(stack, AetherItems.createSwetBannerItemStack(registryAccess.lookupOrThrow(Registries.BANNER_PATTERN))), "lore.item.aether.swet_banner");
+    }
+
+    public static void eventSetup(IEventBus neoBus) {
+        IEventBus bus = NeoForge.EVENT_BUS;
+
+        AccessoryAbilityClientListener.listen(bus);
+        AetherPlayerClientListener.listen(bus);
+        AudioListener.listen(bus);
+        DimensionClientListener.listen(bus);
+        GuiListener.listen(bus);
+        LevelClientListener.listen(bus);
+        MenuListener.listen(bus);
+
+        bus.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
+            AbilityHooks.ToolHooks.resetDebuffToolsState();
+        });
+
+        neoBus.addListener(AetherMenuTypes::registerMenuScreens);
+        neoBus.addListener(AetherColorResolvers::registerBlockColor);
+        neoBus.addListener(AetherKeys::registerKeyMappings);
+        neoBus.addListener(AetherRecipeBookCategories::registerRecipeCategories);
+        neoBus.addListener(AetherParticleTypes::registerParticleFactories);
+        neoBus.addListener(AetherOverlays::registerOverlays);
+        neoBus.addListener(AetherRenderers::registerEntityRenderers);
+        neoBus.addListener(AetherRenderers::registerLayerDefinitions);
+        neoBus.addListener(AetherRenderers::addEntityLayers);
+        neoBus.addListener(AetherRenderers::bakeModels);
+        // In 26.1, DimensionSpecialEffects is obsolete; skyboxes are configured on DimensionType directly.
+        // neoBus.addListener(AetherRenderEffects::registerRenderEffects);
+        neoBus.addListener(AetherRenderStateModifiers::registerRenderStateModifier);
+    }
+
+    /**
+     * Registers a unique shader for spectating the Sun Spirit, which tints the screen red.
+     */
+    public static void registerSpectatorShaders(RegisterEntitySpectatorShadersEvent event) {
+        event.register(AetherEntityTypes.SUN_SPIRIT.get(), Identifier.fromNamespaceAndPath(Aether.MODID, "shaders/post/sun_spirit.json"));
+    }
+
+    public static void registerTeleportTransitionScreens(RegisterDimensionTransitionScreenEvent event) {
+        event.registerIncomingEffect(AetherDimensions.AETHER_LEVEL, AetherReceivingLevelScreen::new);
+        event.registerOutgoingEffect(AetherDimensions.AETHER_LEVEL, AetherReceivingLevelScreen::new);
+    }
+
+    /**
+     * Used to work around a classloading crash on the server.
+     */
+    public static void setToSunAltarScreen(Component name, int timeScale) {
+        Minecraft.getInstance().setScreen(new SunAltarScreen(name, timeScale));
+    }
+}

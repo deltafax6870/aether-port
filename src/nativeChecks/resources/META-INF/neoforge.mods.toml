@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="aether_checks"
+version="1"
+displayName="Isolated native Aether checks"

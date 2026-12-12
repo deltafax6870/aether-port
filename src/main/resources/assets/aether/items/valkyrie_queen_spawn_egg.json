@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "aether:item/native_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -863744
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -395805
+      }
+    ]
+  }
+}

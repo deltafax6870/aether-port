@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aether:item/legacy_spawn_egg",
+    "layer1": "aether:item/legacy_spawn_egg_overlay"
+  }
+}

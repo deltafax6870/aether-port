@@ -1,0 +1,41 @@
+# Gradle
+build/
+.gradle/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.vscode/
+.settings/
+.classpath
+.project
+.metadata
+bin/
+*.launch
+
+# Run / Test environments
+run/
+runs/
+logs/
+*.log
+
+# Caches
+src/generated/resources/.cache/
+__pycache__/
+
+# Output and temporary
+libs/
+*.tmp
+*.bak
+
+# ARR Assets Protection (Zapobiega przypadkowemu commitowaniu zastrzezonych tekstur ARR na GitHub)
+# Jezeli repozytorium ma byc publiczne, odkomentuj ponizsza linie:
+# **/*.png
+
+
+.local/
+.port-logs/
+.env
