@@ -1,0 +1,20 @@
+{
+  "minecraft": "26.1.2",
+  "neoforge": "26.1.2.126",
+  "java": 25,
+  "original_requested_mods_loaded": 24,
+  "deployed_jar_count": 72,
+  "existing_world_preserved": true,
+  "world_seed_verified_unchanged": true,
+  "consistent_backup_created": true,
+  "recipe_parse_errors": 0,
+  "recipe_overrides": 29,
+  "backend_minecraft_status_handshake": "passed over existing authenticated tunnel",
+  "client_integration": "Rebuilt Aether and o\u03c9o joined an integrated server, rendered38entity families, opened accessories and synchronized equipment",
+  "client_full_pack_multiplayer": "not exercised",
+  "scalablelux": "excluded because Sable declares an incompatibility",
+  "artifact_sha256": {
+    "aether-port-26.1.2-1.5.8-port.3.jar": "ae5961926c5782b08e58fcd753910ff5b164057cc81542a2491e29511e8e7ed0",
+    "owo-lib-neoforge-0.13.0-port26.1.2.1+26.1.jar": "6e4e19f10fd80138d2f09aebd6ed27b4c1246bc858409daefadaabefbce5af54"
+  }
+}
