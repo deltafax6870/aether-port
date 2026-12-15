@@ -1,0 +1,30 @@
+{
+  "minecraft": "26.1.2",
+  "neoforge": "26.1.2.126",
+  "java": 25,
+  "fixes": [
+    "Aether compatibility enum relocated to owned namespace",
+    "o\u03c9o directional codec selected at every guarded return"
+  ],
+  "artifacts": {
+    "aether-port-26.1.2-1.5.8-port.3.jar": "ae5961926c5782b08e58fcd753910ff5b164057cc81542a2491e29511e8e7ed0",
+    "owo-lib-neoforge-0.13.0-port26.1.2.1+26.1.jar": "6e4e19f10fd80138d2f09aebd6ed27b4c1246bc858409daefadaabefbce5af54"
+  },
+  "client_checks": {
+    "result": "passed",
+    "inputs_stable": true,
+    "dependencies_stable": true,
+    "log": "pack-namespace-client-02.log",
+    "source_log_sha256": "1b089c9bf36ae5144edd203f83a47143c0f0f1f761fc5238162269cd484a36c4"
+  },
+  "client_gameplay": [
+    "integrated join",
+    "38 entity renderer families",
+    "296 item definitions",
+    "accessory menu packet exchange",
+    "server-to-client equipped item synchronization"
+  ],
+  "client_render_submissions": 3256,
+  "display_mode": "virtual software OpenGL",
+  "limits": "Isolated integration coverage, not exhaustive multiplayer or a performance result."
+}

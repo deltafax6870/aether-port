@@ -112,9 +112,19 @@ for artifact/source/dependency integrity evidence. No production server was chan
 To test the actual built JAR with the included fixture setup:
 
 ```sh
-./gradlew -PportNativeChecks -I tools/packaged-checks.init.gradle -PaetherJar=build/libs/aether-port-26.1.2-1.5.8-port.2.jar runNativeCheckServer runNativeCheckClient
+./gradlew -PportNativeChecks -I tools/packaged-checks.init.gradle -PaetherJar=build/libs/aether-port-26.1.2-1.5.8-port.3.jar runNativeCheckServer runNativeCheckClient
 ```
 
 The client needs a graphics context; a virtual display/software OpenGL is suitable
 for these smoke checks. These integration checks do not measure graphics-driver
 performance or total server memory.
+
+## Combined-pack namespace compatibility
+
+The third port build relocates the remaining TriState compatibility helper into
+`com.aetherteam.aether.compat.util`. Its enum values and behavior are unchanged.
+The previous foreign Fabric package conflicted at module-layer resolution with
+the native Fabric API base required by oωo. The source now keeps this helper and
+all its consumers in the mod-owned namespace. CI audits the produced classes to
+prevent this split-package failure from returning. The measured accessory-query
+implementation is unchanged by this packaging fix.

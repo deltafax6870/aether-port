@@ -1,4 +1,4 @@
-package net.fabricmc.fabric.api.util;
+package com.aetherteam.aether.compat.util;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;

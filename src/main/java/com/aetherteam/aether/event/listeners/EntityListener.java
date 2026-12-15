@@ -12,7 +12,7 @@ import com.aetherteam.aether.compat.accessories.api.AccessoryRegistry;
 import com.aetherteam.aether.compat.accessories.api.AetherAccessoryCapabilityHolder;
 import com.aetherteam.aether.compat.accessories.api.events.OnDeathCallback;
 import com.aetherteam.aether.compat.accessories.api.slot.SlotEntryReference;
-import net.fabricmc.fabric.api.util.TriState;
+import com.aetherteam.aether.compat.util.TriState;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

@@ -2,7 +2,7 @@ package com.aetherteam.aether.item.accessories.gloves;
 
 import com.aetherteam.aether.compat.accessories.api.events.extra.PiglinNeutralInducer;
 import com.aetherteam.aether.compat.accessories.api.slot.SlotReference;
-import net.fabricmc.fabric.api.util.TriState;
+import com.aetherteam.aether.compat.util.TriState;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorMaterials;

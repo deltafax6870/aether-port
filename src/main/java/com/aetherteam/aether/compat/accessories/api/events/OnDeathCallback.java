@@ -3,7 +3,7 @@ package com.aetherteam.aether.compat.accessories.api.events;
 import com.aetherteam.aether.compat.accessories.api.AccessoriesCapability;
 import com.aetherteam.aether.compat.event.Event;
 import com.aetherteam.aether.compat.event.EventFactory;
-import net.fabricmc.fabric.api.util.TriState;
+import com.aetherteam.aether.compat.util.TriState;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
